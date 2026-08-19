@@ -230,7 +230,11 @@ func applyEnvOverrides(cfg *Config) {
 		}
 	}
 	if v := os.Getenv("RIDERGUARD_SCHEDULER_TASK_TIMEOUT"); v != "" {
-		cfg.Scheduler.TaskTimeout, cfg.Auth.BootstrapError = parseRequiredDuration(v, cfg.Scheduler.TaskTimeout)
+		var parseErr string
+		cfg.Scheduler.TaskTimeout, parseErr = parseRequiredDuration(v, cfg.Scheduler.TaskTimeout)
+		if parseErr != "" {
+			cfg.Auth.BootstrapError = parseErr
+		}
 	}
 	if v := os.Getenv("RIDERGUARD_LOGGING_LEVEL"); v != "" {
 		cfg.Logging.Level = v
@@ -257,7 +261,11 @@ func applyEnvOverrides(cfg *Config) {
 		cfg.Auth.StorePath = v
 	}
 	if v := os.Getenv("RIDERGUARD_AUTH_SESSION_TTL"); v != "" {
-		cfg.Auth.SessionTTL, cfg.Auth.BootstrapError = parseRequiredDuration(v, cfg.Auth.SessionTTL)
+		var parseErr string
+		cfg.Auth.SessionTTL, parseErr = parseRequiredDuration(v, cfg.Auth.SessionTTL)
+		if parseErr != "" {
+			cfg.Auth.BootstrapError = parseErr
+		}
 	}
 	if v := os.Getenv("RIDERGUARD_AUTH_BOOTSTRAP_USERS"); v != "" {
 		var users []AuthBootstrapUser
